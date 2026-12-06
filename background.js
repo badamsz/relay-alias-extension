@@ -96,10 +96,15 @@ async function deleteAlias(id) {
 const MENU_ID = "relay-insert-alias";
 
 chrome.runtime.onInstalled.addListener(() => {
-  chrome.contextMenus.create({
-    id: MENU_ID,
-    title: "Insert a new Relay email mask here",
-    contexts: ["editable"],
+  // Reloading/updating an unpacked extension re-fires onInstalled, but the
+  // menu item from the previous load is still registered — clear it first
+  // or create() throws "duplicate id".
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: MENU_ID,
+      title: "Insert a new Relay email mask here",
+      contexts: ["editable"],
+    });
   });
 });
 
